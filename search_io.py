@@ -22,10 +22,13 @@ def _read_features(path: str | Path, id_column: str) -> FeatureRows:
             for row in reader:
                 if not row:
                     continue
-                if len(row) != 2 or not row[0].strip():
+                if len(row) != 2:
                     raise ValueError(f"{path}:{reader.line_num}: expected a nonempty {id_column} and a features field")
 
-                record_id, feature_field = row
+                record_id = row[0].strip()
+                feature_field = row[1]
+                if not record_id:
+                    raise ValueError(f"{path}:{reader.line_num}: expected a nonempty {id_column} and a features field")
                 if record_id in seen_ids:
                     raise ValueError(f"{path}:{reader.line_num}: duplicate {id_column} {record_id!r}")
 
@@ -49,6 +52,9 @@ def read_queries(path: str | Path) -> FeatureRows:
 def write_results(path: str | Path, results: Iterable[tuple[str, Matches]]) -> None:
     """Write query groups in order and number each group's matches from one."""
     destination = Path(path)
+    if destination.exists() and destination.is_dir():
+        raise IsADirectoryError(f"{path}: output path is a directory")
+    destination.parent.mkdir(parents=True, exist_ok=True)
     output = NamedTemporaryFile(
         mode="w", encoding="utf-8", newline="", dir=destination.parent,
         prefix=".search-", suffix=".tmp", delete=False,

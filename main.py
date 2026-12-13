@@ -38,6 +38,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         search.error(f"the {args.algo!r} algorithm is not available (missing {module_name})")
 
     try:
+        if args.out.exists() and args.out.is_dir():
+            raise IsADirectoryError(f"{args.out}: output path is a directory")
         if args.out.resolve() in {args.db.resolve(), args.query.resolve()}:
             raise ValueError("the output path must differ from both input paths")
         references = read_references(args.db)

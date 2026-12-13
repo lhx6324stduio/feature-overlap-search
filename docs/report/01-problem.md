@@ -1,6 +1,6 @@
 # 问题定义与命令行工具
 
-贡献人 李程浩（组长），负责 Issue #1 的共享接口、TSV 输入输出、命令行入口和课程小样例。
+贡献人 李程浩（组长），负责 Issue [#1](https://github.com/rootrisk/feature-overlap-search/issues/1)（PR [#6](https://github.com/rootrisk/feature-overlap-search/pull/6)）的共享接口、TSV 输入输出、命令行入口、课程小样例与主干集成，并担任 Issue [#4](https://github.com/rootrisk/feature-overlap-search/issues/4) 的代码审查人。
 
 ## 问题定义
 
