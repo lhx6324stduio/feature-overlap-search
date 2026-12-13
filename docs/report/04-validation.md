@@ -67,37 +67,31 @@ query_id=Q1 first differing rank=2
 
 ## 验收记录
 
-验收时 `main` 上还没有代码，因此把 Issue #1 的 `feat/cli-io`（提交 `790891c`）和 Issue #3 的 PR 7（提交 `e770fcc`）合到本地目录后运行。环境为 Linux，Python 3.10、3.11、3.13 的结果相同。
-
-| 检查 | 结果 |
-| --- | --- |
-| 参考实现：10 个手算用例 | 通过 |
-| `index`：10 个手算用例，1,500 次随机查询与参考实现比较 | 通过 |
-| 命令行 `--algo index`：10 个手算用例、`examples/expected.tsv`、默认 `k` | 通过 |
-| 5 个故意写错的实现 | 全部被判为失败 |
-| 对拍脚本的比较逻辑（首个差异排名、长度不同、退出码） | 通过 |
-| `medium_10k`：`index` 与参考实现比较 | 200 条查询全部一致，共 800 行；分数序列全部是 28、20、12、6 |
-| `large_100k`：`index` 与参考实现比较 | 500 条查询全部一致，共 2,000 行；分数序列全部是 45、30、20、10 |
-| `scan` 的全部测试，以及 `scan` 与 `index` 的对拍 | 待测，等待 Issue #2 |
-
-1,500 次随机查询中，530 次结果内有同分，332 次同分恰好跨过第 `k` 名，466 次结果为空，406 次结果不足 `k` 个。
-
-全套共 79 个测试。目前可运行的 53 个全部通过，其余 26 个都需要 `algorithms/scan.py`。课程数据上的两条命令如下，`large_100k` 在测试环境中用时约 1 分钟。
-
-```bash
-python tests/compare_results.py --data-dir student_data/01_search/medium_10k --k 4 --algos brute index --expect-overlaps 28,20,12,6
-python tests/compare_results.py --data-dir student_data/01_search/large_100k --k 4 --algos brute index --expect-overlaps 45,30,20,10
-```
-
-待验收事项：
-
-- `algorithms/scan.py` 合入后运行分工指南中的三条命令，并把上表最后一行换成实际结果。
+验收时 `main` 上还没有代码，因此把 Issue #1 的 `feat/cli-io`（提交 `790891c`）、Issue #2 的 PR 8（提交 `956b463`）和 Issue #3 的 PR 7（提交 `e770fcc`）合到本地目录后运行。环境为 Linux，Python 3.10、3.11、3.13 的结果相同。
 
 ```bash
 python -m unittest discover -s tests
 python tests/compare_results.py --data-dir student_data/01_search/medium_10k --k 4 --expect-overlaps 28,20,12,6
 python tests/compare_results.py --data-dir student_data/01_search/large_100k --k 4 --expect-overlaps 45,30,20,10
 ```
+
+全套 79 个测试全部通过。
+
+| 检查 | 结果 |
+| --- | --- |
+| 参考实现、`scan`、`index`：各 10 个手算用例 | 通过 |
+| `scan`、`index`：各 1,500 次随机查询与参考实现比较 | 通过 |
+| 命令行 `--algo scan` 和 `--algo index`：各 10 个手算用例、`examples/expected.tsv`、默认 `k` | 通过 |
+| 5 个故意写错的实现 | 全部被判为失败 |
+| 对拍脚本的比较逻辑（首个差异排名、长度不同、退出码） | 通过 |
+| `medium_10k`：`scan` 与 `index` 对拍 | 200 条查询全部一致，各 800 行 |
+| `large_100k`：`scan` 与 `index` 对拍 | 500 条查询全部一致，各 2,000 行 |
+| 两套数据的分数序列 | `medium_10k` 全部是 28、20、12、6，`large_100k` 全部是 45、30、20、10 |
+| 两套数据：`scan`、`index` 分别与参考实现比较（`--algos brute scan`、`--algos brute index`） | 全部一致 |
+
+1,500 次随机查询中，530 次结果内有同分，332 次同分恰好跨过第 `k` 名，466 次结果为空，406 次结果不足 `k` 个。`large_100k` 的对拍在测试环境中用时约 1 分钟，主要花在 `scan` 上。
+
+待验收事项：
 
 - GitHub Actions 的首次运行结果，包括 Windows 环境。
 - 全部合并后从干净检出按 README 复现一次。
