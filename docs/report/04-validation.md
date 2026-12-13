@@ -67,7 +67,7 @@ query_id=Q1 first differing rank=2
 
 ## 验收记录
 
-验收时 `main` 上还没有代码，因此把 Issue #1 的 `feat/cli-io`（提交 `790891c`）、Issue #2 的 PR 8（提交 `956b463`）和 Issue #3 的 PR 7（提交 `e770fcc`）合到本地目录后运行。环境为 Linux，Python 3.10、3.11、3.13 的结果相同。
+在 `main` 的提交 `5ddd783` 上运行，此时 Issue #1、#2、#3 的代码都已合并。环境为 Linux，Python 3.10、3.11、3.13 的结果相同。
 
 ```bash
 python -m unittest discover -s tests
